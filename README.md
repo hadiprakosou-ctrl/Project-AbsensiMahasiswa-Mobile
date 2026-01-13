@@ -81,9 +81,11 @@ Aplikasi memerlukan izin berikut:
 
 ## 📂 Mockup
 ![mockup](Mockup.png)
+gambar mockup dibuat oleh AI
 
 ## Catatan:
-- Kembangkan project dari starter yang sudah disediakan, tidak membuat dari awal.
+- Starter project ini dibuat berbantukan AI
+- Kembangkan project dari starter yang sudah disediakan, jangan membuat dari awal.
 - Untuk koordinat bisa ditambah/kurangi angka tertentu agar tidak memunculkan koordinat rumah masing-masing, data awal tetap dari GPS. 
  
 ## Pengecekan:
