@@ -12,29 +12,31 @@ import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 
 private val DarkColorScheme = darkColorScheme(
-    primary = GreenSecondary,
-    secondary = GreenTertiary,
-    tertiary = GreenLight,
-    background = Color(0xFF1B1C1B),
-    surface = Color(0xFF1B1C1B),
-    onPrimary = Color.Black,
-    onSecondary = Color.Black,
-    onTertiary = Color.Black,
+    primary = PrimaryGreen,
+    secondary = PrimaryOrange,
+    tertiary = SuccessGreen,
+    background = Color(0xFF0D1117),
+    surface = Color(0xFF161B22),
+    surfaceVariant = Color(0xFF30363D),
+    onPrimary = Color.White,
+    onSecondary = Color.White,
+    onTertiary = Color.White,
     onBackground = Color.White,
     onSurface = Color.White,
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = GreenPrimary,
-    secondary = GreenSecondary,
-    tertiary = GreenTertiary,
-    background = Color(0xFFF6FBF6),
-    surface = Color.White,
+    primary = PrimaryGreen,
+    secondary = PrimaryOrange,
+    tertiary = SuccessGreen,
+    background = BackgroundLight,
+    surface = SurfaceWhite,
+    surfaceVariant = Color(0xFFF0F2F5),
     onPrimary = Color.White,
     onSecondary = Color.White,
     onTertiary = Color.White,
-    onBackground = Color(0xFF1B1C1B),
-    onSurface = Color(0xFF1B1C1B),
+    onBackground = TextDark,
+    onSurface = TextDark,
 )
 
 @Composable
@@ -46,6 +48,7 @@ fun SistemAkademikTheme(
     val view = LocalView.current
     if (!view.isInEditMode) {
         val window = (view.context as Activity).window
+        @Suppress("DEPRECATION")
         window.statusBarColor = colorScheme.primary.toArgb()
         WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = false
     }

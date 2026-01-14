@@ -1,97 +1,81 @@
-# 📱 Aplikasi Absensi Akademik Berbasis Koordinat dan Foto (Mobile)
+Nama : Hadi Guna Prakoso
+NPM : 202310715312
 
-## 📌 Deskripsi Proyek
-Proyek ini merupakan **Tugas Project Akhir Mata Kuliah Pemrograman Mobile** yang bertujuan untuk membangun **aplikasi akademik berbasis mobile** dengan fokus pada **fitur absensi menggunakan data koordinat (GPS) dan pengambilan foto mahasiswa**.
+# Sistem Akademik Ubhara Jaya - Absensi LBS & Foto
 
-Aplikasi ini dirancang untuk meningkatkan **validitas kehadiran mahasiswa**, dengan memastikan bahwa absensi hanya dapat dilakukan apabila mahasiswa:
-1. Berada pada **lokasi yang telah ditentukan**, dan
-2. Melakukan **pengambilan foto (selfie) secara langsung saat absensi**
+Sistem Akademik Ubhara Jaya adalah aplikasi mobile berbasis Android yang dirancang khusus untuk meningkatkan validitas kehadiran mahasiswa. Proyek ini merupakan **Tugas Project Akhir Mata Kuliah Pemrograman Mobile**.
 
----
-
-## 🎯 Tujuan Proyek
-- Mengimplementasikan **Location-Based Service (LBS)** pada aplikasi mobile
-- Mengintegrasikan **kamera perangkat** untuk dokumentasi absensi
-- Mencegah kecurangan absensi (titip absen)
-- Mengembangkan aplikasi mobile akademik berbasis Android
-- Melatih kemampuan perancangan dan implementasi aplikasi mobile
+Aplikasi ini mengintegrasikan teknologi **Location-Based Service (LBS)** dan **Real-time Camera** untuk memastikan mahasiswa melakukan absensi dengan data lokasi dan bukti visual yang akurat.
 
 ---
 
-## 🚀 Fitur Utama
-- 🔐 **Login Pengguna (Mahasiswa)**
-- 📍 **Pengambilan Koordinat Lokasi (Latitude & Longitude)**
-- 🏫 **Validasi Lokasi Absensi (Radius Area)**
-- 📸 **Pengambilan Foto Mahasiswa Saat Absensi**
-- 🕒 **Pencatatan Waktu Absensi**
-- 📄 **Riwayat Kehadiran Mahasiswa**
-- ⚠️ **Notifikasi Absensi Ditolak jika Tidak Valid**
+## Pengembangan Berbasis AI
+Project ini dikembangkan dengan pendekatan **AI-Assisted Development**. Bantuan kecerdasan buatan digunakan dalam:
+*   **Transformasi UI/UX**: Merancang tampilan modern menggunakan Jetpack Compose dengan prinsip Fresh & Premium Design.
+*   **Optimasi Logika**: Implementasi perhitungan jarak Haversine, validasi waktu perkuliahan yang presisi, dan otomatisasi status kehadiran.
+*   **Integrasi Webhook**: Mempermudah sinkronisasi data antara aplikasi mobile dengan backend n8n, Google Sheets, dan sistem notifikasi ntfy.
+*   **Troubleshooting**: Mempercepat penyelesaian error build, penyesuaian tipe data, dan pembersihan kode (Clean Code).
 
 ---
 
-## 🗺️ Mekanisme Absensi Berbasis Lokasi dan Foto
-1. Mahasiswa melakukan **login**
-2. Memilih menu **Absensi**
-3. Sistem meminta:
-    - Izin **akses lokasi**
-    - Izin **akses kamera**
-4. Aplikasi mengambil:
-    - 📍 **Koordinat lokasi mahasiswa**
-    - 📸 **Foto mahasiswa secara real-time**
-5. Sistem melakukan validasi:
-    - Lokasi berada dalam **radius absensi**
-    - Foto berhasil diambil
-6. Jika valid → **Absensi berhasil**
-7. Jika tidak valid → **Absensi ditolak**
+## Fitur Utama
+
+### 1. Keamanan Akses (NPM Based)
+*   **Registrasi & Login**: Mahasiswa mendaftar menggunakan NPM, Nama, dan Password.
+*   **Sesi Terjaga**: Menggunakan `SharedPreferences` agar user tidak perlu login ulang setiap kali membuka aplikasi.
+
+### 2. Presensi Berbasis Lokasi (GPS)
+*   **Real-time Tracking**: Mengambil koordinat Latitude dan Longitude secara instan.
+*   **Distance Calculation**: Menghitung jarak mahasiswa ke titik koordinat kampus secara otomatis.
+*   **Privacy Mode (Obfuscation)**: Fitur untuk menyamarkan lokasi presisi mahasiswa demi keamanan privasi rumah saat melakukan absen jarak jauh.
+
+### 3. Validasi Waktu & Jadwal
+*   **Time Blocking**: Absensi dengan status "Hadir" hanya dapat dikirim jika waktu saat ini sesuai dengan jadwal mata kuliah (dengan toleransi 15 menit).
+*   **Flexible Attendance**: Status "Izin" atau "Sakit" diberikan dispensasi untuk absen di luar area kampus dan di luar jam perkuliahan.
+
+### 4. Bukti Visual (Selfie)
+*   **In-App Camera**: Integrasi langsung dengan kamera depan perangkat.
+*   **Anti-Fraud**: Foto diambil secara live saat itu juga sebagai syarat utama pengiriman data.
+
+### 5. Riwayat Absensi Terintegrasi
+*   Daftar riwayat lengkap menampilkan: Nama Matkul, Waktu (WIB), Foto Selfie, Koordinat GPS, Jarak ke Kampus, dan Status (Hadir/Izin/Sakit).
 
 ---
 
-## 📸 Pengambilan Foto Saat Absensi
-- Foto diambil menggunakan **kamera depan (selfie)**
-- Foto hanya dapat diambil **saat proses absensi**
-- Foto disimpan sebagai **bukti kehadiran**
-- Foto dapat digunakan untuk:
-    - Verifikasi manual oleh dosen
-    - Dokumentasi akademik
+## Teknologi yang Digunakan
+
+*   **UI Framework**: Jetpack Compose (Material 3)
+*   **Language**: Kotlin
+*   **Navigation**: Jetpack Navigation Compose
+*   **Location**: Google Play Services Location (Fused Location Provider)
+*   **Networking**: HttpURLConnection (Integration with n8n Webhook)
+*   **Architecture**: Clean UI Components & Preferences Management
+*   **Backend & Data**: 
+    *   **n8n**: Sebagai automation engine.
+    *   **Google Sheets**: Sebagai database utama penyimpanan laporan.
+    *   **ntfy**: Sebagai sistem notifikasi real-time.
 
 ---
 
-## 🛠️ Teknologi yang Digunakan
-- **Platform** : Android
-- **Bahasa Pemrograman** : Kotlin / Java
-- **Location Service** :
-    - Google Maps API
-    - Fused Location Provider
-- **Camera API** : CameraX / Camera2
-- **Database** : Firebase / SQLite / MySQL
-- **Storage** : Firebase Storage / Local Storage
-- **IDE** : Android Studio
+## Mekanisme Kerja
+
+1.  **Pilih Jadwal**: Mahasiswa memilih mata kuliah dari menu "Jadwal Kuliah".
+2.  **Validasi Otomatis**: Sistem mengecek apakah jam saat ini sesuai dengan jam matkul yang dipilih (khusus status "Hadir").
+3.  **Identifikasi Lokasi**: GPS mendeteksi koordinat dan menghitung jarak ke kampus.
+4.  **Verifikasi Foto**: Mahasiswa mengambil foto selfie.
+5.  **Pengiriman Data**: Data dikirim ke Webhook n8n dan diteruskan ke Google Spreadsheet secara otomatis.
 
 ---
 
-## 🔐 Izin Aplikasi (Permissions)
-Aplikasi memerlukan izin berikut:
-- `ACCESS_FINE_LOCATION`
-- `ACCESS_COARSE_LOCATION`
-- `CAMERA`
-- `INTERNET`
-- `WRITE_EXTERNAL_STORAGE` (jika diperlukan)
+## Mockup & Audit
+Aplikasi ini telah melewati audit fitur sesuai dengan starter project dan dikembangkan lebih lanjut dengan standar UI modern.
+
+## Pengecekan Data
+Seluruh data absensi yang masuk dapat dipantau melalui:
+*   **Spreadsheet**: [Data Absensi Mahasiswa](https://docs.google.com/spreadsheets/d/1jH15MfnNgpPGuGeid0hYfY7fFUHCEFbCmg8afTyyLZs/edit?gid=0#gid=0)
+*   **Notifikasi**: [ntfy.ubharajaya.ac.id/EAS](https://ntfy.ubharajaya.ac.id/EAS)
 
 ---
 
-## 📂 Mockup
-![mockup](Mockup.png)
-gambar mockup dibuat oleh AI
-
-## Catatan:
-- Starter project ini dibuat berbantukan AI
-- Kembangkan project dari starter yang sudah disediakan, jangan membuat dari awal.
-- Untuk koordinat bisa ditambah/kurangi angka tertentu agar tidak memunculkan koordinat rumah masing-masing, data awal tetap dari GPS. 
- 
-## Pengecekan:
-- https://ntfy.ubharajaya.ac.id/EAS
-- https://docs.google.com/spreadsheets/d/1jH15MfnNgpPGuGeid0hYfY7fFUHCEFbCmg8afTyyLZs/edit?gid=0#gid=0
-
-## Webhook:
-- test: https://n8n.lab.ubharajaya.ac.id/webhook-test/23c6993d-1792-48fb-ad1c-ffc78a3e6254
-- production: https://n8n.lab.ubharajaya.ac.id/webhook/23c6993d-1792-48fb-ad1c-ffc78a3e6254
+**© 2026 - Project Akhir Pemrograman Mobile**
+*Developed with ❤️ U.*
