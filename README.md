@@ -1,5 +1,5 @@
-Nama : Hadi Guna Prakoso
-NPM : 202310715312
+* Nama : Hadi Guna Prakoso
+* NPM : 202310715312
 
 # Sistem Akademik Ubhara Jaya - Absensi LBS & Foto
 
@@ -66,9 +66,6 @@ Project ini dikembangkan dengan pendekatan **AI-Assisted Development**. Bantuan 
 5.  **Pengiriman Data**: Data dikirim ke Webhook n8n dan diteruskan ke Google Spreadsheet secara otomatis.
 
 ---
-
-## Mockup & Audit
-Aplikasi ini telah melewati audit fitur sesuai dengan starter project dan dikembangkan lebih lanjut dengan standar UI modern.
 
 ## Pengecekan Data
 Seluruh data absensi yang masuk dapat dipantau melalui:
